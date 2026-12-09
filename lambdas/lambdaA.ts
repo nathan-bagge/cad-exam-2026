@@ -13,7 +13,10 @@ export const handler: SNSHandler = async (event) => {
     const newEvent: Event = JSON.parse(record.Sns.Message);
     const attributes = record.Sns.MessageAttributes;
 
-
+    if (newEvent.capacity <= 0) {
+    throw new Error("Invalid capacity for event " + newEvent.id);
+    }
+    
     const item: DBEventItem = {
       id: newEvent.id,
       title: newEvent.title,
